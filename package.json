@@ -1,0 +1,22 @@
+{
+  "name": "pendenzen-dashboard",
+  "version": "1.0.0",
+  "description": "Task dashboard for Obsidian: overdue, today and upcoming tasks across projects and areas.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "install-vault": "npm run build && node scripts/install.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "builtin-modules": "^5.5.0",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.14.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "license": "MIT"
+}

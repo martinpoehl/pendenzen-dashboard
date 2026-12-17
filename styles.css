@@ -1,0 +1,804 @@
+/* Pendenzen: nur Theme-Variablen, Tippflächen mindestens 44 px, eine Spalte. */
+
+.pendenzen-ansicht {
+  padding: var(--size-4-3) var(--size-4-4) var(--size-4-8);
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+}
+
+/* Auf dem Handy deckt die untere Menüleiste sonst die letzten Einträge ab */
+/* Als eigenes Element am Schluss, weil iOS-WebKit Innenabstand unten in Scroll-Containern teils ignoriert */
+.is-mobile .pendenzen-ansicht::after {
+  content: "";
+  display: block;
+  flex: none;
+  height: calc(var(--mobile-navbar-height, 56px) + env(safe-area-inset-bottom, 0px) + 24px);
+}
+
+.pendenzen-knopf {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--size-4-4);
+  border-radius: var(--radius-m);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.pendenzen-knopf:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Kopfzeile */
+.pendenzen-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-3);
+  margin-bottom: var(--size-4-3);
+}
+
+.pendenzen-datum {
+  font-size: var(--font-ui-larger, 1.3em);
+  font-weight: var(--font-semibold);
+}
+
+.pendenzen-kopf-knoepfe {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  flex: none;
+}
+
+.pendenzen-suchknopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.pendenzen-suchknopf.is-active {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.pendenzen-suchknopf svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Suche */
+.pendenzen-suchzeile {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+}
+
+.pendenzen-suchfeld {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pendenzen-suchfeld::-webkit-search-cancel-button {
+  display: none;
+}
+
+.pendenzen-suche-leeren {
+  flex: none;
+  padding: 0;
+  font-size: var(--font-ui-medium);
+}
+
+.pendenzen-filter.is-ignoriert {
+  opacity: 0.5;
+}
+
+.pendenzen-trefferkopf,
+.pendenzen-trefferkopf:hover {
+  background: transparent;
+  cursor: default;
+}
+
+/* Zusammenfassung unter der Kopfzeile */
+.pendenzen-zusammenfassung {
+  margin: calc(-1 * var(--size-4-1)) 0 var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pendenzen-zusammenfassung.is-hidden {
+  display: none;
+}
+
+.pendenzen-zf-ueberfaellig {
+  color: var(--color-red, var(--text-error));
+  font-weight: var(--font-bold, 700);
+}
+
+.pendenzen-zf-heute {
+  color: var(--color-orange, var(--text-warning));
+}
+
+/* Nächste 14 Tage: gelbe Karte */
+.pendenzen-zf-bald,
+.pendenzen-demnaechst {
+  color: var(--color-yellow, var(--text-warning));
+}
+
+/* Jetzt wichtig */
+.pendenzen-jetzt {
+  margin-bottom: var(--size-4-4);
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+  border-radius: var(--radius-l, 12px);
+  background: var(--background-secondary);
+  background: color-mix(in srgb, var(--color-red) 8%, var(--background-primary));
+}
+
+/* Gleich kräftig wie die gelbe Karte «Nächste 14 Tage»: gleicher Farbton, satt, 10 % */
+@supports (color: hsl(from red h 100% 45%)) {
+  .pendenzen-jetzt {
+    background: color-mix(in srgb, hsl(from var(--color-red) h 100% 45%) 10%, var(--background-primary));
+  }
+}
+
+.pendenzen-jetzt-kopf {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--size-4-1);
+}
+
+.pendenzen-jetzt-titel {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pendenzen-jetzt-leer {
+  padding: 0 var(--size-4-1) var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pendenzen-jetzt .pendenzen-liste {
+  border-top: none;
+}
+
+.pendenzen-jetzt .pendenzen-item:last-child {
+  border-bottom: none;
+}
+
+.pendenzen-item[class*="pendenzen-balken-"] {
+  border-left: 4px solid var(--pendenzen-balken);
+  border-radius: 2px;
+}
+
+.pendenzen-item[class*="pendenzen-balken-"] > .pendenzen-item-kopf,
+.pendenzen-item[class*="pendenzen-balken-"] > .pendenzen-aktionen,
+.pendenzen-item[class*="pendenzen-balken-"] > .pendenzen-hinweis {
+  padding-left: var(--size-4-2);
+}
+
+.pendenzen-balken-rot {
+  --pendenzen-balken: var(--color-red, var(--text-error));
+}
+
+.pendenzen-balken-orange {
+  --pendenzen-balken: var(--color-orange, var(--text-warning));
+}
+
+.pendenzen-raute {
+  color: var(--pendenzen-balken, var(--text-muted));
+}
+
+/* Nächste 14 Tage: gelbe Karte im gleichen Stil wie «Jetzt wichtig» */
+.pendenzen-gruppe.pendenzen-gruppe-bald {
+  margin-bottom: var(--size-4-4);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: var(--radius-l, 12px);
+  background: var(--background-secondary);
+  background: color-mix(in srgb, var(--color-yellow) 8%, var(--background-primary));
+}
+
+/* Blasses Theme-Gelb wird auf bläulichem Grund grau, darum gleicher Farbton, aber satt */
+@supports (color: hsl(from red h 100% 45%)) {
+  .pendenzen-gruppe.pendenzen-gruppe-bald {
+    background: color-mix(in srgb, hsl(from var(--color-yellow) h 100% 45%) 10%, var(--background-primary));
+  }
+}
+
+.pendenzen-gruppe-bald .pendenzen-gruppentitel {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pendenzen-gruppe-bald.is-open {
+  padding-bottom: var(--size-4-2);
+}
+
+.pendenzen-gruppe-bald .pendenzen-liste {
+  border-top: none;
+}
+
+.pendenzen-gruppe-bald .pendenzen-item {
+  border-left: 4px solid var(--color-yellow, var(--text-warning));
+  border-radius: 2px;
+}
+
+.pendenzen-gruppe-bald .pendenzen-item:last-child {
+  border-bottom: none;
+}
+
+.pendenzen-gruppe-bald .pendenzen-item > .pendenzen-item-kopf,
+.pendenzen-gruppe-bald .pendenzen-item > .pendenzen-aktionen,
+.pendenzen-gruppe-bald .pendenzen-item > .pendenzen-hinweis {
+  padding-left: var(--size-4-2);
+}
+
+/* Filter */
+.pendenzen-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-4);
+}
+
+.pendenzen-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: 44px;
+  padding: 0 var(--size-4-3);
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.pendenzen-chip.is-active {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+/* Projektfilter: Bereich-Chips bleiben sichtbar, wirken aber abgeschaltet */
+.pendenzen-filter.hat-projekt .pendenzen-chip:not(.pendenzen-chip-projekt) {
+  opacity: 0.6;
+}
+
+.pendenzen-chip-projekt {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pendenzen-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pendenzen-chip-x {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-medium);
+}
+
+.pendenzen-punkt {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--pendenzen-farbe, var(--text-faint));
+}
+
+/* Gruppen */
+.pendenzen-gruppe {
+  margin-bottom: var(--size-4-2);
+}
+
+/* Doppelter Klassenname: sonst gewinnt Obsidians Knopfstil und der Kopf wird zum Balken */
+.pendenzen-ansicht .pendenzen-gruppenkopf.pendenzen-gruppenkopf {
+  height: auto;
+  justify-content: flex-start;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.pendenzen-gruppenkopf {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--size-4-1);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Hover nur mit Maus, auf Touch-Geräten blieb sonst beim Scrollen die Zeile hervorgehoben */
+@media (hover: hover) and (pointer: fine) {
+  .pendenzen-ansicht .pendenzen-gruppenkopf.pendenzen-gruppenkopf:not(.pendenzen-trefferkopf):hover {
+    background: var(--background-modifier-hover);
+  }
+}
+
+.pendenzen-gruppenkopf {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pendenzen-pfeil {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.pendenzen-pfeil svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pendenzen-anzahl {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+  font-size: var(--font-ui-small);
+}
+
+.pendenzen-liste {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Pendenz */
+.pendenzen-item {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pendenzen-item-kopf {
+  min-height: 44px;
+  padding: var(--size-4-2) var(--size-4-1);
+  cursor: pointer;
+}
+
+/* Hover nur mit Maus, auf Touch-Geräten blieb sonst beim Scrollen die Zeile hervorgehoben */
+@media (hover: hover) and (pointer: fine) {
+  .pendenzen-item-kopf:hover {
+    background: var(--background-modifier-hover);
+  }
+}
+
+.pendenzen-item-kopf {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pendenzen-item-kopf:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.pendenzen-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: var(--line-height-normal);
+}
+
+.pendenzen-item.is-expanded .pendenzen-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+
+.pendenzen-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--size-4-1);
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Aufgeklappt: Quellname als Link, setzt den Projektfilter */
+.pendenzen-quelle-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pendenzen-quelle-link:hover {
+    background: transparent;
+    color: var(--text-accent-hover);
+  }
+}
+
+.pendenzen-quelle-link:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.pendenzen-bereich {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+}
+
+.pendenzen-trenner {
+  color: var(--text-faint);
+}
+
+.pendenzen-seit {
+  color: var(--color-red, var(--text-error));
+}
+
+.pendenzen-bald {
+  color: var(--color-orange, var(--text-warning));
+}
+
+.pendenzen-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  padding: 0 var(--size-4-1) var(--size-4-3);
+}
+
+.pendenzen-aktionen .pendenzen-knopf {
+  flex: 1 1 auto;
+}
+
+.pendenzen-hinweis {
+  padding: 0 var(--size-4-1) var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.pendenzen-leer {
+  padding: var(--size-4-4) var(--size-4-1);
+  color: var(--text-muted);
+}
+
+/* Hinweis mit Rückgängig */
+.pendenzen-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-3);
+}
+
+/* Bestätigung */
+.pendenzen-modal-knoepfe {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+}
+
+/* Dialoge (Erfassen, Zurückstellen) */
+.pendenzen-modal {
+  width: min(560px, calc(100vw - 2 * var(--size-4-3)));
+  max-width: 100%;
+}
+
+.pendenzen-modal .modal-content {
+  overflow-x: hidden;
+}
+
+.pendenzen-eingabe {
+  width: 100%;
+  min-height: 44px;
+  font-size: var(--font-ui-medium);
+}
+
+.pendenzen-abschnitt {
+  margin: var(--size-4-4) 0 var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.pendenzen-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.pendenzen-datumfeld {
+  margin-top: var(--size-4-2);
+}
+
+.pendenzen-fristtext {
+  margin-top: var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.pendenzen-ziele {
+  margin-top: var(--size-4-2);
+  max-height: 40vh;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.pendenzen-unterkopf {
+  padding: var(--size-4-2) var(--size-4-3) var(--size-4-1);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+
+.pendenzen-ziel {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: var(--size-4-2) var(--size-4-3);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+/* Hover nur mit Maus, auf Touch-Geräten blieb sonst beim Scrollen die Zeile hervorgehoben */
+@media (hover: hover) and (pointer: fine) {
+  .pendenzen-ziel:hover {
+    background: var(--background-modifier-hover);
+  }
+}
+
+.pendenzen-ziel {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pendenzen-ziel.is-active {
+  background: var(--background-modifier-hover);
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+.pendenzen-ziel-name {
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  overflow-wrap: anywhere;
+}
+
+.pendenzen-ziel-info {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Zurückstellen */
+.pendenzen-hinweis-text {
+  margin-bottom: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pendenzen-protokoll-liste {
+  max-height: 50vh;
+  overflow-y: auto;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.pendenzen-protokoll-reihe {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pendenzen-protokoll-reihe.is-active,
+.pendenzen-protokoll-reihe.is-selected {
+  background: var(--background-modifier-hover);
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+.pendenzen-protokoll-haken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pendenzen-protokoll-knopf {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pendenzen-protokoll-knopf:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.pendenzen-protokoll {
+  padding: var(--size-4-2) var(--size-4-2) var(--size-4-2) 0;
+  min-width: 0;
+}
+
+.pendenzen-protokoll-liste > .pendenzen-protokoll {
+  padding-left: var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pendenzen-protokoll-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--size-4-2);
+  font-size: var(--font-ui-small);
+}
+
+.pendenzen-protokoll-aktion {
+  font-weight: var(--font-semibold);
+}
+
+.pendenzen-protokoll-zeit,
+.pendenzen-protokoll-notiz,
+.pendenzen-protokoll-grund {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.pendenzen-protokoll-text {
+  overflow-wrap: anywhere;
+}
+
+.pendenzen-protokoll-grund {
+  color: var(--text-error);
+}
+
+.pendenzen-ergebnis {
+  margin-bottom: var(--size-4-3);
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+}
+
+/* Einstellungen */
+.pendenzen-einstellungen .setting-item-control button,
+.pendenzen-einstellungen .setting-item-control select,
+.pendenzen-einstellungen .setting-item-control input[type="text"] {
+  min-height: 44px;
+}
+
+.pendenzen-einstellungen .clickable-icon {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.pendenzen-bereich-zeile .setting-item-control {
+  flex-wrap: wrap;
+}
+
+.pendenzen-bereich-zeile .setting-item-info {
+  display: none;
+}
+
+.pendenzen-bereich-zeile input[type="text"] {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+@media (max-width: 400px) {
+  .pendenzen-ansicht {
+    padding-left: var(--size-4-2);
+    padding-right: var(--size-4-2);
+  }
+  .pendenzen-aktionen .pendenzen-knopf {
+    flex: 1 1 40%;
+  }
+  .pendenzen-modal .pendenzen-modal-knoepfe .pendenzen-knopf {
+    flex: 1 1 100%;
+  }
+}
+
+/* Handy: Datum, Zusammenfassung und Filter auf der Höhe der Kartentitel statt am linken Rand */
+/* Manche Themes setzen den Seitenrand der Ansicht sehr schmal, darum Einzug hier; 12 px = Karte 8 + Kopf 4 */
+.is-mobile .pendenzen-ansicht .pendenzen-kopf,
+.is-mobile .pendenzen-ansicht .pendenzen-zusammenfassung,
+.is-mobile .pendenzen-ansicht .pendenzen-filter {
+  padding-left: var(--size-4-3);
+}
+
+/* Neu-laden-Knopf */
+.pendenzen-auffrischen.is-laedt svg {
+  animation: pendenzen-drehen 0.8s linear infinite;
+}
+
+@keyframes pendenzen-drehen {
+  to { transform: rotate(360deg); }
+}
+
+/* Projektfilter klar von den Bereichen abgrenzen */
+.pendenzen-filter {
+  align-items: center;
+}
+
+.pendenzen-filter-trenner {
+  align-self: stretch;
+  width: 1px;
+  margin: var(--size-4-2) var(--size-4-1);
+  background: var(--background-modifier-border);
+}
+
+.pendenzen-chip.pendenzen-chip-projekt {
+  border-radius: var(--radius-m, 6px);
+  border-style: dashed;
+  background: transparent;
+}
+
+.pendenzen-chip.pendenzen-chip-projekt.is-active {
+  border-style: solid;
+  background: var(--background-modifier-hover);
+}
+
+.pendenzen-chip-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.pendenzen-chip-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pendenzen-filter-titel {
+  flex-basis: 100%;
+  margin-bottom: calc(-1 * var(--size-4-1));
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Dialog «Fälligkeit ändern»: welche Pendenz */
+.pendenzen-frist-pendenz {
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--size-4-1);
+}
