@@ -1,7 +1,7 @@
 {
   "id": "pendenzen-dashboard",
   "name": "Pendenzen Dashboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.8.7",
   "description": "See what is overdue, due today and coming up across your projects and areas. Complete, drop, reschedule and add tasks in one view, with undo.",
   "author": "Martin Pöhl",

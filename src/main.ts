@@ -1,7 +1,8 @@
 import { debounce, getLanguage, normalizePath, Notice, Plugin, type TAbstractFile, TFile } from "obsidian";
 import { spracheSetzen, t } from "./i18n";
 import { ordnerNorm } from "./kern/sammeln";
-import type { Einstellungen } from "./kern/typen";
+import { heuteLokal } from "./kern/datum";
+import type { Datum, Einstellungen } from "./kern/typen";
 import { ANSICHT_TYP, PendenzenAnsicht } from "./obsidian/ansicht";
 import { VaultQuelle } from "./obsidian/quelle";
 import { relevanterPfad } from "./obsidian/anzeige";
@@ -18,6 +19,7 @@ export default class PendenzenPlugin extends Plugin {
   einstellungen: Einstellungen = standardEinstellungen();
   quelle!: VaultQuelle;
   schreiber!: Schreiber;
+  private tag: Datum | null = null;
 
   async onload() {
     spracheSetzen(getLanguage());
@@ -32,6 +34,9 @@ export default class PendenzenPlugin extends Plugin {
     this.addCommand({ id: "new", name: t("Neue Pendenz erfassen"), callback: () => this.neuOeffnen() });
     this.addCommand({ id: "revert", name: t("Änderungen zurückstellen"), callback: () => this.zurueckOeffnen() });
     this.addSettingTab(new PendenzenEinstellungen(this.app, this));
+
+    this.tagPruefen(new Date());
+    this.registerInterval(window.setInterval(() => this.tagPruefen(new Date()), 60_000));
 
     const neuLaden = debounce(() => this.ansichtenNeuLaden(), 500, true);
     this.register(() => neuLaden.cancel());
@@ -67,6 +72,20 @@ export default class PendenzenPlugin extends Plugin {
   async einstellungenLaden() {
     const d = (await this.loadData()) as Partial<Einstellungen> | null;
     this.einstellungen = einstellungenAusDaten(d);
+  }
+
+  /** data.json wurde von aussen geändert (Obsidian Sync): übernehmen, sonst überschreibt dieses Gerät sie beim nächsten Speichern. */
+  async onExternalSettingsChange() {
+    await this.einstellungenLaden();
+    this.ansichtenNeuLaden();
+  }
+
+  /** Über Mitternacht offene Ansicht: «Heute» und «überfällig» neu rechnen. */
+  tagPruefen(jetzt: Date) {
+    const heute = heuteLokal(jetzt);
+    const gewechselt = !!this.tag && this.tag !== heute;
+    this.tag = heute;
+    if (gewechselt) this.ansichtenNeuLaden();
   }
 
   async einstellungenSpeichern() {

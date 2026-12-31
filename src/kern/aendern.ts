@@ -12,6 +12,8 @@ const GEAENDERT: Ergebnis = { ok: false, grund: "zeile-geaendert" };
 const OFFENE_TASK = /^([ \t]*(?:>[ \t]*)*(?:[-*+]|\d+[.)])[ \t]+\[)(.)(\][ \t]*.*)$/u;
 const FENCE = /^[ \t]*(?:>[ \t]*)*(`{3,}|~{3,})(.*)$/u;
 
+const BLOCK_ID = /([ \t]+\^[A-Za-z0-9-]+)[ \t]*$/u;
+
 function vorher(d: Doc, i: number): string | null {
   return i > 0 ? d.z[i - 1] : null;
 }
@@ -21,7 +23,8 @@ function markieren(text: string, zeile: number, roh: string, zeichen: string, ma
   if (zeile < 0 || zeile >= d.z.length || d.z[zeile] !== roh) return GEAENDERT;
   const m = OFFENE_TASK.exec(roh);
   if (!m || ["x", "X", "-"].includes(m[2])) return GEAENDERT;
-  const neu = `${m[1]}${zeichen}${m[3]} ${marke}`;
+  const b = BLOCK_ID.exec(m[3]); // Block-ID muss am Zeilenende bleiben, sonst brechen Links darauf
+  const neu = b ? `${m[1]}${zeichen}${m[3].slice(0, b.index)} ${marke}${b[1]}` : `${m[1]}${zeichen}${m[3]} ${marke}`;
   const v = vorher(d, zeile);
   d.z[zeile] = neu;
   return { ok: true, text: schreiben(d), eintrag: { aktion: zeichen === "x" ? "erledigt" : "entfallen", zeile, alt: [roh], neu: [neu], vorher: v, neueUeberschrift: null } };
@@ -119,7 +122,6 @@ export function einfuegen(text: string, pendenzText: string, frist: Datum | null
 }
 
 const DUE = /[ \t]*(?:\u{1F4C5}|\u{1F4C6}|\u{1F5D3}\uFE0F?)[ \t]*\d{4}-\d{2}-\d{2}/u;
-const BLOCK_ID = /([ \t]+\^[A-Za-z0-9-]+)[ \t]*$/u;
 
 /** Fälligkeit setzen, ändern (erstes 📅/📆/🗓 ersetzen) oder entfernen (frist null). Hängt sonst ` 📅 Datum` an, vor einer Block-ID. */
 export function fristSetzen(text: string, zeile: number, roh: string, frist: Datum | null): Ergebnis {

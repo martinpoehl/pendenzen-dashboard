@@ -177,3 +177,16 @@ describe("fristSetzen", async () => {
     expect(b.ok && b.text).toBe("# P\n\n## Tasks\n\n- [ ] y 📅 2026-12-01\n");
   });
 });
+
+describe("Block-ID bleibt am Zeilenende", () => {
+  it("erledigt und entfällt setzen die Marke davor", () => {
+    const e = erledigen("- [ ] a ^abc-1\n", 0, "- [ ] a ^abc-1", "2026-12-31");
+    expect(e.ok && e.text).toBe("- [x] a ✅ 2026-12-31 ^abc-1\n");
+    const w = entfallen("- [ ] a ^abc-1\n", 0, "- [ ] a ^abc-1", "2026-12-31");
+    expect(w.ok && w.text).toBe("- [-] a ❌ 2026-12-31 ^abc-1\n");
+  });
+  it("Potenz im Text ist keine Block-ID", () => {
+    const e = erledigen("- [ ] 10^3 rechnen\n", 0, "- [ ] 10^3 rechnen", "2026-12-31");
+    expect(e.ok && e.text).toBe("- [x] 10^3 rechnen ✅ 2026-12-31\n");
+  });
+});
